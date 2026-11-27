@@ -231,6 +231,74 @@ P(n) = -n^2 + 11n  (o expresada como P(n) = n(11 - n))
 
 ---
 
+Clase 27/11/26
+
+#include <Servo.h>
+
+Servo servoMotor;
+
+const int ledAmarillo = 8;
+const int ledAzul     = 9;
+const int ledNaranja  = 10;
+const int boton       = 2;
+const int pinServo    = 6;
+
+int pulsaciones = 0;
+int estadoAnterior = HIGH;
+unsigned long ultimoTiempo = 0;
+
+void setup() {
+  pinMode(ledAmarillo, OUTPUT);
+  pinMode(ledAzul, OUTPUT);
+  pinMode(ledNaranja, OUTPUT);
+  pinMode(boton, INPUT_PULLUP);
+
+  servoMotor.attach(pinServo);
+  servoMotor.write(90); // Posición inicial de referencia
+
+  // Al iniciar: solo prende automáticamente el LED amarillo
+  digitalWrite(ledAmarillo, HIGH);
+  digitalWrite(ledAzul, LOW);
+  digitalWrite(ledNaranja, LOW);
+}
+
+void loop() {
+  int lectura = digitalRead(boton);
+
+  // Detecta el momento exacto en que presionas el botón (de HIGH a LOW)
+  if (estadoAnterior == HIGH && lectura == LOW && (millis() - ultimoTiempo > 200)) {
+    ultimoTiempo = millis();
+    pulsaciones++;
+
+    if (pulsaciones == 1) {
+      // 1ra pulsación: se apaga el amarillo, prende el azul y gira 90° antihorario (a 0°)
+      digitalWrite(ledAmarillo, LOW);
+      digitalWrite(ledAzul, HIGH);
+      digitalWrite(ledNaranja, LOW);
+      servoMotor.write(0);
+    }
+    else if (pulsaciones == 2) {
+      // 2da pulsación: se apaga el azul, prende el naranja y gira 180° horario (a 180°)
+      digitalWrite(ledAmarillo, LOW);
+      digitalWrite(ledAzul, LOW);
+      digitalWrite(ledNaranja, HIGH);
+      servoMotor.write(180);
+    }
+    else {
+      // Si presionas una 3ra vez, vuelve al estado inicial para poder probar de nuevo
+      pulsaciones = 0;
+      digitalWrite(ledAmarillo, HIGH);
+      digitalWrite(ledAzul, LOW);
+      digitalWrite(ledNaranja, LOW);
+      servoMotor.write(90);
+    }
+  }
+
+  estadoAnterior = lectura;
+} 
+
+<img width="768" height="1024" alt="Image" src="https://github.com/user-attachments/assets/7b4e027f-1da4-4ea5-8755-15a08e156a27" />
+
 ### 3. Prediccion para 10 arepas
 
 Sustituyendo n = 10 en la formula obtenida:
