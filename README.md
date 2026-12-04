@@ -377,3 +377,7 @@ void loop() {
 
 }
  https://teams.cloud.microsoft/l/message/48:notes/1794586446008?context=%7B%22contextType%22%3A%22chat%22%2C%22oid%22%3A%228%3Aorgid%3A10f2cfa7-cf52-4411-abd9-ba927987e469%22%7D
+
+portafolio 
+1.- ser más ordenado con mi GitHub 
+2.- aprender a cómo conectar los arduinos en físico 
